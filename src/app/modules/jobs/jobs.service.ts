@@ -5,7 +5,16 @@ import { Job } from "./jobs.model";
 
 
 const createJobIntoDB = async (payload: IJob) => {
-    const result = await Job.create(payload);
+    const lastJob = await Job.findOne({}, { id: 1 }).sort({ id: -1 });
+
+    const nextId = lastJob ? lastJob.id + 1 : 1;
+
+    const jobData = {
+        ...payload,
+        id: nextId
+    };
+
+    const result = await Job.create(jobData);
     return result;
 };
 
