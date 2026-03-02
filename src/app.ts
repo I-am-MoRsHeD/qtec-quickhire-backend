@@ -4,12 +4,27 @@ import cookieParser from 'cookie-parser';
 import { router } from './app/routes';
 import { globalErrorHandler } from './app/middlewares/globalErrorHandler';
 import notFound from './app/middlewares/notFound';
+import { envVars } from './app/config/env';
 
 const app = express();
 
-app.use(express.json());
+const allowedOrigins = envVars.ORIGINS?.split(',') ?? [];
+
+app.use(
+    cors({
+        origin: (origin, callback) => {
+            if (!origin || allowedOrigins.includes(origin)) {
+                callback(null, true);
+            } else {
+                callback(new Error('Not allowed by CORS'));
+            }
+        },
+        credentials: true,
+    }),
+);
 app.use(cookieParser());
-app.use(cors());
+
+app.use(express.json());
 app.set("trust proxy", 1);
 app.use(express.urlencoded({ extended: true }));
 
