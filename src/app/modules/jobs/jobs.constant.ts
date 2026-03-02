@@ -1,1 +1,1 @@
-export const jobSearchableFields = ["title", "company", "location"];
+export const jobSearchableFields = ["title", "location"];

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { TCategory } from "./jobs.interface";
+import { TCategory, TCompany } from "./jobs.interface";
 
 const createJobValidationSchema = z.object({
     title: z
@@ -9,10 +9,9 @@ const createJobValidationSchema = z.object({
         .max(100, "Title cannot exceed 100 characters"),
 
     company: z
-        .string({ error: "Company name is required" })
-        .trim()
-        .min(2, "Company name must be at least 2 characters long")
-        .max(50, "Company name cannot exceed 50 characters"),
+        .enum(Object.values(TCompany) as [string, ...string[]], {
+            message: "Please select a valid job category"
+        }),
 
     location: z
         .string({ error: "Location is required" })
@@ -22,8 +21,7 @@ const createJobValidationSchema = z.object({
     category: z
         .enum(Object.values(TCategory) as [string, ...string[]], {
             message: "Please select a valid job category"
-        })
-        .default(TCategory.FULLTIME),
+        }),
 
     description: z
         .string({ error: "Description is required" })

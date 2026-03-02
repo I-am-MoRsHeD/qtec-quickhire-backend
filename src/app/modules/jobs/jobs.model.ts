@@ -1,5 +1,5 @@
 import { model, Schema } from "mongoose";
-import { IJob, TCategory } from "./jobs.interface";
+import { IJob, TCategory, TCompany } from "./jobs.interface";
 
 
 const jobSchema = new Schema<IJob>({
@@ -14,7 +14,7 @@ const jobSchema = new Schema<IJob>({
     },
     company: {
         type: String,
-        required: true,
+        enum: Object.values(TCompany),
     },
     location: {
         type: String,
@@ -23,7 +23,11 @@ const jobSchema = new Schema<IJob>({
     category: {
         type: String,
         enum: Object.values(TCategory),
-        default: TCategory.FULLTIME
+    },
+    type: {
+        type: String,
+        required: true,
+        default: "FULLTIME"
     },
     description: {
         type: String,
