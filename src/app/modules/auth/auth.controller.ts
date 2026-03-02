@@ -17,28 +17,20 @@ const credentialsLogin = catchAsync(async (req: Request, res: Response, next: Ne
     })
 });
 
-const logout = catchAsync(async (req: Request, res: Response, next: NextFunction) => {
-    res.clearCookie('accessToken', {
-        httpOnly: true,
-        secure: true,
-        sameSite: 'none'
-    });
-    res.clearCookie('refreshToken', {
-        httpOnly: true,
-        secure: true,
-        sameSite: 'none'
-    });
+
+const getAdminInfo = catchAsync(async (req: Request, res: Response, next: NextFunction) => {
+    const result = await AuthServices.getAdminInfo(req.user);
+
     sendResponse(res, {
         statusCode: 200,
         success: true,
-        message: "Admin logged out successfully",
-        data: null
+        message: "Admin info fetched successfully",
+        data: result
     })
 });
 
 
-
 export const AuthControllers = {
     credentialsLogin,
-    logout
+    getAdminInfo,
 }

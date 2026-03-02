@@ -1,3 +1,4 @@
+import { JwtPayload } from "jsonwebtoken";
 import AppError from "../../errorHelpers/AppError";
 import { createUserTokens } from "../../utils/userTokens";
 import { IUser } from "./auth.interface";
@@ -37,6 +38,21 @@ const credentialsLogin = async (payload: Partial<IUser>) => {
     };
 };
 
+const getAdminInfo = async (currentUser: JwtPayload) => {
+
+    const adminInfo = await Auth.findOne({
+        email: currentUser.email,
+        role: 'ADMIN'
+    }).select("-password");
+
+    if (!adminInfo) {
+        throw new AppError(401, "You are not authorized")
+    }
+
+    return adminInfo;
+};
+
 export const AuthServices = {
-    credentialsLogin
+    credentialsLogin,
+    getAdminInfo
 };
