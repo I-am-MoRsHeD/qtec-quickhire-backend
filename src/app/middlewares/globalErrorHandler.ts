@@ -52,7 +52,7 @@ export const globalErrorHandler = (err: any, req: Request, res: Response, next: 
         success: false,
         message,
         errorSources,
-        err: envVars.NODE_ENV === 'development' ? err : null,
+        err: err,
         stack: envVars.NODE_ENV === 'development' ? err.stack : null
     })
 }
